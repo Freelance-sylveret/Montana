@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Montana | Restaurant gastronomique</title><meta name="description" content="Cuisine d’exception, menu en ligne, commande et réservation de table.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="loader" id="loader"><span>MONTANA</span></div><div class="progress" id="progress"></div>
+<header><div class="wrap bar"><a class="logo" href="#top">MONTANA</a>
+<nav><a href="#menu">La carte</a><a href="#galerie">Galerie</a><a href="#avis">Avis</a><a href="#reserver">Réserver</a><a href="#contact">Contact</a></nav>
+<button class="ic" id="cartbtn" aria-label="Votre panier">&#128722;<b id="count" hidden>0</b></button>
+<button class="ic burger" id="burger" aria-label="Menu">&#9776;</button></div></header>
+<main id="top">
+<div class="hero"><div class="hbg" style="--img:url(img/hero.jpg)"></div><div>
+<div class="kick" data-s="0">Depuis 2010</div><h1 data-s="1">L’art de la<em>haute cuisine</em></h1><p class="sub" data-s="2">Là où l’excellence culinaire rencontre l’élégance.</p>
+<div class="cta" data-s="3"><a class="btn" href="#menu">Découvrir la carte</a><a class="btn o" href="#reserver">Réserver une table</a></div></div><div class="cue"></div></div>
+<section class="about"><div class="wrap"><h2 class="reveal">Notre maison</h2><p class="reveal">Une cuisine de caractère, des produits choisis chaque matin et un service attentif. Chaque assiette raconte une histoire, du marché jusqu’à votre table.</p></div></section>
+<section id="menu" style="background:#0e0e0e"><div class="wrap"><h2 class="reveal">La carte</h2><div class="chips" id="chips"></div><div id="grid"></div></div></section>
+<section id="galerie"><div class="wrap"><h2 class="reveal">Galerie</h2><div id="gal"></div></div></section>
+<section id="avis" style="background:#0e0e0e"><div class="wrap"><h2 class="reveal">Ils en parlent</h2><div class="slider" id="sl"></div><div class="dots" id="dots"></div></div></section>
+<section id="reserver"><div class="wrap"><h2 class="reveal">Réserver une table</h2><form id="rf" class="reveal" style="max-width:720px;margin:0 auto">
+<label>Nom<input name="nom" required autocomplete="name"></label><label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+<label>Date<input name="date" id="date" type="date" required></label><label>Heure<input name="heure" type="time" value="20:00" required></label>
+<label class="f">Personnes<select name="pers"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label><label class="f">Précisions (allergies, occasion)<textarea name="note" rows="3"></textarea></label>
+<div class="f"><button class="btn" type="submit">Envoyer la demande</button></div><p class="ok f" id="okmsg" role="status"></p></form></div></section>
+<section id="contact" style="background:#0e0e0e"><div class="wrap"><h2 class="reveal">Contact et accès</h2><div class="two info reveal">
+<div><small>Adresse</small><p>Yopougon, Abidjan — près du Palais de Justice</p><small>Téléphone</small><p>+225 07 00 00 00 00</p><small>Horaires</small><p>Mardi au dimanche, 12 h à 15 h et 19 h à 23 h</p><a class="btn" id="mapb" target="_blank" rel="noopener">Voir l’itinéraire</a></div>
+<iframe src="https://www.google.com/maps?q=Palais%20de%20Justice%2C%20Yopougon%2C%20Abidjan&z=15&output=embed" style="width:100%;min-height:300px;border:1px solid var(--line);display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte — La Montana, Yopougon, Abidjan" allowfullscreen></iframe></div></div></section>
+</main><footer>© La Montana. Tous droits réservés.</footer>
+<div class="ov" id="ov"></div><aside class="drawer" id="drawer" aria-label="Votre panier"><h3>Votre panier<button class="ic" id="close" aria-label="x">&times;</button></h3><div id="items"></div>
+<div class="cf"><label>Votre nom<input id="cn" autocomplete="name"></label><label>Téléphone<input id="ct" type="tel" autocomplete="tel"></label><label>Table ou adresse de livraison (facultatif)<input id="cd"></label></div><div class="tot"><span>Total</span><span id="total"></span></div><p class="ok" id="omsg" role="status"></p><button class="btn" id="order">Confirmer la commande</button><button class="btn o" id="clear">Vider le panier</button></aside>
+<a class="wa-float" id="wafloat" href="#" target="_blank" rel="noopener" aria-label="Nous contacter sur WhatsApp"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#fff" d="M16 .5C7.6.5.5 7.6.5 16c0 3 .9 5.8 2.5 8.2L.5 31.5l7.5-2c2.3 1.3 5 2 7.7 2 8.4 0 15.3-6.9 15.3-15.3S24.4.5 16 .5zm0 27.8c-2.4 0-4.7-.7-6.7-1.9l-.5-.3-4.4 1.2 1.2-4.3-.3-.5c-1.3-2.1-2-4.5-2-7 0-7 5.7-12.7 12.7-12.7s12.7 5.7 12.7 12.7-5.7 12.8-12.7 12.8zm7-9.5c-.4-.2-2.3-1.1-2.6-1.2-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-2.2-1.1-3.7-1.9-5.1-4.3-.4-.6.4-.6 1.1-2 .1-.2.1-.4 0-.6l-1.2-2.9c-.3-.8-.6-.7-.9-.7h-.8c-.3 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2 .1.6-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.2-.4-.3-.8-.5z"/></svg></a>
+<script src="script.js"></script></body></html>
