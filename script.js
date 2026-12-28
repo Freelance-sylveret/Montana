@@ -5,6 +5,7 @@ const D=[["s1","s",6500],["s2","s",8000],["m1","m",16500],["m2","m",14000],["m3"
 let cart={};try{cart=JSON.parse(localStorage.getItem("montana")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("montana",JSON.stringify(cart))}catch(e){}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+const mqg=document.querySelector(".mqg");if(mqg)mqg.after(mqg.cloneNode(true));
 const watch=()=>document.querySelectorAll(".reveal:not(.in)").forEach((el,i)=>{el.style.setProperty("--d",(i%4)*.1+"s");io.observe(el)});
 function menu(c){
   $("#grid").innerHTML=D.filter(x=>c==="all"||x[1]===c).map(x=>`<article class="dish reveal"><div class="ph" style="--img:url(img/${x[0]}.jpg)" role="img" aria-label="${T.dish[x[0]][0]}"></div><div class="dt"><h3>${T.dish[x[0]][0]}</h3><p>${T.dish[x[0]][1]}</p><div class="row"><b>${fmt(x[2])}</b><button class="btn sm" data-add="${x[0]}">${T.add}</button></div></div></article>`).join("");
@@ -18,9 +19,11 @@ let cur=0,timer;const slides=document.querySelectorAll(".sl"),dots=document.quer
 function go(i){cur=(i+slides.length)%slides.length;slides.forEach((s,k)=>s.classList.toggle("on",k===cur));dots.forEach((d,k)=>d.setAttribute("aria-current",String(k===cur)))}
 const run=()=>{clearInterval(timer);timer=setInterval(()=>go(cur+1),5500)};
 dots.forEach((d,i)=>d.onclick=()=>{go(i);run()});$("#sl").onmouseenter=()=>clearInterval(timer);$("#sl").onmouseleave=run;run();
+let lastN=null;
 function draw(){
   const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0),price=id=>D.find(x=>x[0]===id)[2];
   $("#count").textContent=n;$("#count").hidden=!n;
+  if(lastN!==null&&n!==lastN){const c=$("#count");c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}lastN=n;
   $("#items").innerHTML=ids.length?ids.map(id=>`<div class="ci"><span>${T.dish[id][0]}</span><b>${fmt(price(id)*cart[id])}</b><span class="q"><button data-dec="${id}" aria-label="-">-</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="+">+</button></span></div>`).join(""):`<p>${T.empty}</p>`;
   const total=ids.reduce((s,id)=>s+price(id)*cart[id],0);$("#total").textContent=fmt(total);
   $("#order").style.opacity=ids.length?1:.4;$("#omsg").textContent="";save();
@@ -75,11 +78,21 @@ const pg=$("#progress"),hideLoader=()=>$("#loader").classList.add("hide");
 addEventListener("load",()=>setTimeout(hideLoader,500));setTimeout(hideLoader,3000);
 const updPg=()=>{const h=document.documentElement;pg.style.transform="scaleX("+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+")"};
 addEventListener("scroll",updPg,{passive:true});updPg();
+const tt=$("#totop");addEventListener("scroll",()=>tt.classList.toggle("show",scrollY>600),{passive:true});tt.onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:"smooth"})};
+const heroEl=document.querySelector(".hero");
+if(heroEl&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  heroEl.addEventListener("mousemove",e=>{const r=heroEl.getBoundingClientRect();
+    heroEl.style.setProperty("--dx",(e.clientX-r.left-r.width/2)+"px");
+    heroEl.style.setProperty("--dy",(e.clientY-r.top-r.height/2)+"px")});
+}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   document.querySelectorAll(".btn").forEach(b=>{
+    let tx=0,ty=0,cx=0,cy=0,raf=null;
+    const loop=()=>{cx+=(tx-cx)*.16;cy+=(ty-cy)*.16;b.style.transform=`translate(${cx}px,${cy}px)`;
+      if(Math.abs(tx-cx)+Math.abs(ty-cy)>.05)raf=requestAnimationFrame(loop);else{raf=null;b.style.transform=""}};
     b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();
-      b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
-    b.addEventListener("mouseleave",()=>b.style.transform="");
+      tx=(e.clientX-r.left-r.width/2)*.12;ty=(e.clientY-r.top-r.height/2)*.3;if(!raf)raf=requestAnimationFrame(loop)});
+    b.addEventListener("mouseleave",()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(loop)});
   });
 }
 menu("all");draw();watch();
